@@ -1,0 +1,6 @@
+import { PanelsTopLeft, PenTool, Sparkles, Globe2, FileImage, Boxes, Code2, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { portfolio } from "@/data/portfolio";
+import SectionHeading from "@/components/portfolio/SectionHeading";
+const icons = { PanelsTopLeft, PenTool, Sparkles, Globe2, FileImage, Boxes };
+export default function ServicesSection() { return <section className="section" id="services"><SectionHeading index="05" eyebrow="Ways I can help" title="From blank screen to working product." body="Focused engineering engagements for useful products, thoughtful interfaces, and fast learning cycles." /><div className="services-grid">{portfolio.services.map((service, i) => { const Icon = icons[service.icon] || Code2; return <article key={service.title} className="service-card reveal"><span className="service-number">0{i + 1}</span><Icon /><h3>{service.title}</h3><p>{service.description}</p><small>Typical deliverable</small><b>{service.deliverable}</b><Link to={`/contact?type=${encodeURIComponent(service.title)}`}>Discuss a Project <ArrowUpRight size={15} /></Link></article>; })}</div></section>; }

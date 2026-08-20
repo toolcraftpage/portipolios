@@ -1,0 +1,6 @@
+import { Github } from "lucide-react";
+import ProjectsGrid from "@/components/portfolio/ProjectsGrid";
+import GithubActivity from "@/components/portfolio/GithubActivity";
+import Footer from "@/components/portfolio/Footer";
+import { portfolio } from "@/data/portfolio";
+export default function Projects() { return <><section className="page-hero blueprint"><p className="eyebrow">The workbench / 01</p><h1>Products, tools, and technical experiments.</h1><p>Each project is documented as a decision-making process—not just a screenshot.</p></section><section className="section project-archive"><ProjectsGrid /></section><section className="section code-section"><div><span className="eyebrow">Live from GitHub</span><h2>Latest commits<br />& repository activity.</h2><p>A live feed of repositories and recent commits, pulled directly from the connected GitHub account—no invented stars or metrics.</p><a className="button button-ghost" href={portfolio.social.github} target="_blank" rel="noreferrer"><Github size={17} /> View GitHub</a></div><GithubActivity /></section><Footer /></>; }
